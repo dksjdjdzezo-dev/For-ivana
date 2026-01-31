@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>New Message</title>
+    <style>
+        body { background-color: #fff0f3; font-family: sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; overflow: hidden; }
+        #gmail-screen { background: white; padding: 40px; border-radius: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); text-align: center; width: 80%; cursor: pointer; }
+        .gmail-icon { width: 80px; }
+        #love-letter, #success { display: none; text-align: center; padding: 20px; }
+        button { padding: 15px 30px; font-size: 1.2rem; border: none; border-radius: 50px; margin: 10px; font-weight: bold; }
+        #yes { background: #ff4d6d; color: white; }
+        #no { background: #adb5bd; color: white; position: absolute; }
+        h1 { color: #ff4d6d; }
+    </style>
+</head>
+<body>
+
+    <div id="gmail-screen" onclick="playMusic()">
+        <img class="gmail-icon" src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Gmail_icon_%282020%29.svg">
+        <p style="font-weight:bold;">You have 1 new message</p>
+        <p style="color: #666; font-size: 0.8rem;">Tap to open</p>
+    </div>
+
+    <div id="love-letter">
+        <h1>For Ivana... ❤️</h1>
+        <p>Distance is just a test to see how far love can travel.</p>
+        <h2>Will you be my Valentine?</h2>
+        <button id="yes" onclick="showSuccess()">YES!</button>
+        <button id="no" onmouseover="moveNo()" onclick="moveNo()">No</button>
+    </div>
+
+    <div id="success">
+        <h1>❤️ YAY! ❤️</h1>
+        <p>I love you so much, Ivana!</p>
+    </div>
+
+    <audio id="song" loop preload="auto">
+        <source src="https://www.mboxdrive.com/Indila%20-%20Love%20Story.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const audio = document.getElementById('song');
+        function playMusic() {
+            audio.play().catch(e => console.log("Audio failed"));
+            document.getElementById('gmail-screen').style.display = 'none';
+            document.getElementById('love-letter').style.display = 'block';
+        }
+        function moveNo() {
+            const btn = document.getElementById('no');
+            btn.style.left = Math.random() * (window.innerWidth - 100) + 'px';
+            btn.style.top = Math.random() * (window.innerHeight - 100) + 'px';
+        }
+        function showSuccess() {
+            document.getElementById('love-letter').style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
